@@ -33,9 +33,9 @@ export function getRetryOptions(
   const requestOptions: RequestRequestOptions = {...defaultOptions.request}
 
   core.debug(
-    `GitHub client configured with: (retries:${
+    `GitHub client configured with: (retries: ${
       retryOptions.retries
-    }, retry-exempt-status-code:${
+    }, retry-exempt-status-code: ${
       retryOptions.doNotRetry ?? 'octokit default: [400, 401, 403, 404, 422]'
     })`
   )
