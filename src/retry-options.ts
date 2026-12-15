@@ -5,6 +5,7 @@ import {RequestRequestOptions} from '@octokit/types'
 export type RetryOptions = {
   doNotRetry?: number[]
   enabled?: boolean
+  retries?: number
 }
 
 export function getRetryOptions(
@@ -16,9 +17,11 @@ export function getRetryOptions(
     return [{enabled: false}, defaultOptions.request]
   }
 
-  const retryOptions: RetryOptions = {
-    enabled: true
-  }
+  // Pass the count via the retry plugin options, not `request.retries`:
+  // plugin-retry's request wrapper retries on `request.retries` for every
+  // error, including statuses in `doNotRetry`, so exempt codes would still
+  // be retried. `retry.retries` is honoured together with `doNotRetry`.
+  const retryOptions: RetryOptions = {enabled: true, retries}
 
   if (exemptStatusCodes.length > 0) {
     retryOptions.doNotRetry = exemptStatusCodes
@@ -27,15 +30,12 @@ export function getRetryOptions(
   // The GitHub type has some defaults for `options.request`
   // see: https://github.com/actions/toolkit/blob/4fbc5c941a57249b19562015edbd72add14be93d/packages/github/src/utils.ts#L15
   // We pass these in here so they are not overidden.
-  const requestOptions: RequestRequestOptions = {
-    ...defaultOptions.request,
-    retries
-  }
+  const requestOptions: RequestRequestOptions = {...defaultOptions.request}
 
   core.debug(
-    `GitHub client configured with: (retries: ${
-      requestOptions.retries
-    }, retry-exempt-status-code: ${
+    `GitHub client configured with: (retries:${
+      retryOptions.retries
+    }, retry-exempt-status-code:${
       retryOptions.doNotRetry ?? 'octokit default: [400, 401, 403, 404, 422]'
     })`
   )
