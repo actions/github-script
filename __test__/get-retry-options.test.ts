@@ -26,7 +26,8 @@ describe('getRequestOptions', () => {
     expect(retryOptions.enabled).toBe(true)
     expect(retryOptions.doNotRetry).toEqual([400, 500, 502])
 
-    expect(requestOptions?.retries).toEqual(1)
+    expect(retryOptions.retries).toEqual(1)
+    expect(requestOptions?.retries).toBeUndefined()
   })
 
   test('properties set if retries > 0', async () => {
@@ -39,7 +40,8 @@ describe('getRequestOptions', () => {
     expect(retryOptions.enabled).toBe(true)
     expect(retryOptions.doNotRetry).toEqual([400, 500, 502])
 
-    expect(requestOptions?.retries).toEqual(1)
+    expect(retryOptions.retries).toEqual(1)
+    expect(requestOptions?.retries).toBeUndefined()
   })
 
   test('retryOptions.doNotRetry not set if exemptStatusCodes isEmpty', async () => {
@@ -48,7 +50,8 @@ describe('getRequestOptions', () => {
     expect(retryOptions.enabled).toBe(true)
     expect(retryOptions.doNotRetry).toBeUndefined()
 
-    expect(requestOptions?.retries).toEqual(1)
+    expect(retryOptions.retries).toEqual(1)
+    expect(requestOptions?.retries).toBeUndefined()
   })
 
   test('requestOptions does not override defaults from @actions/github', async () => {
@@ -62,7 +65,8 @@ describe('getRequestOptions', () => {
     expect(retryOptions.enabled).toBe(true)
     expect(retryOptions.doNotRetry).toBeUndefined()
 
-    expect(requestOptions?.retries).toEqual(1)
+    expect(retryOptions.retries).toEqual(1)
+    expect(requestOptions?.retries).toBeUndefined()
     expect(requestOptions?.agent).toEqual('default-user-agent')
     expect(requestOptions?.foo).toBeUndefined() // this should not be in the `options.request` object, but at the same level as `request`
   })
