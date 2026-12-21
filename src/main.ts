@@ -10,6 +10,7 @@ import {RequestRequestOptions} from '@octokit/types'
 import {callAsyncFunction} from './async-function'
 import {createConfiguredGetOctokit} from './create-configured-getoctokit'
 import {RetryOptions, getRetryOptions, parseNumberArray} from './retry-options'
+import {applyWorkingDirectory} from './working-directory'
 import {wrapRequire} from './wrap-require'
 
 process.on('unhandledRejection', handleError)
@@ -58,6 +59,8 @@ async function main(): Promise<void> {
   }
 
   const github = getOctokit(token, opts, retry, requestLog)
+  const workingDirectory = core.getInput('working-directory')
+  applyWorkingDirectory(workingDirectory)
   const script = core.getInput('script', {required: true})
 
   // Wrap getOctokit so secondary clients inherit retry, logging,
