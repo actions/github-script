@@ -65029,6 +65029,15 @@ function parseNumberArray(listString) {
 
 // EXTERNAL MODULE: external "path"
 var external_path_ = __nccwpck_require__(1017);
+;// CONCATENATED MODULE: ./src/working-directory.ts
+
+function applyWorkingDirectory(workingDirectory) {
+    if (!workingDirectory) {
+        return;
+    }
+    process.chdir(external_path_.resolve(workingDirectory));
+}
+
 ;// CONCATENATED MODULE: ./src/wrap-require.ts
 
 const wrapRequire = new Proxy(require, {
@@ -65053,6 +65062,7 @@ const wrapRequire = new Proxy(require, {
 });
 
 ;// CONCATENATED MODULE: ./src/main.ts
+
 
 
 
@@ -65091,6 +65101,8 @@ async function main() {
         opts.baseUrl = baseUrl;
     }
     const github = getOctokit(token, opts, retry, requestLog);
+    const workingDirectory = core.getInput('working-directory');
+    applyWorkingDirectory(workingDirectory);
     const script = core.getInput('script', { required: true });
     // Wrap getOctokit so secondary clients inherit retry, logging,
     // orchestration ID, and the action's retries input.
