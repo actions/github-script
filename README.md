@@ -501,7 +501,21 @@ If you want type support for your scripts, you could use the command below to in
 `@actions/github-script` type declaration.
 
 ```sh
-$ npm i -D @actions/github-script@github:actions/github-script
+npm install --save-dev @actions/github-script@github:actions/github-script#v9
+```
+
+If your `.npmrc` sets `min-release-age` and you use npm 11, use npm 11.15.0
+or later. Earlier versions that support this setting can fail when npm passes
+`--before` to the child process that prepares the Git dependency.
+[npm 11.15.0 fixed that conflict](https://github.com/npm/cli/releases/tag/v11.15.0).
+
+npm 12 blocks Git dependencies by default. For type-only use, these commands
+allow direct Git dependencies, disable install scripts, and preserve the
+`min-release-age` setting in `.npmrc` for registry dependencies.
+
+```sh
+npm install --save-dev --allow-git=root --ignore-scripts @actions/github-script@github:actions/github-script#v9
+npm ci --allow-git=root --ignore-scripts
 ```
 
 And then add the `jsDoc` declaration to your script like this:
